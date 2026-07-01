@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/historial-pedidos.css" />
+  </head>
+  <body data-rol-pagina="admin" data-vista-historial="admin">
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="navbar">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">
+            <img src="./img/logot.png" alt="Logo Solari" id="logonavbar" />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="productos-admin.html">Catálogo</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="categorias-admin.html">Categorías</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="admin-usuarios.html"><i class="bi bi-people me-1"></i>Usuarios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="historial-pedidos-admin.html" aria-current="page"><i class="bi bi-clock-history"></i> Historial</a>
+              </li>
+              <li class="nav-item" id="user">
+                <a class="nav-link" href="login.html">Cerrar sesión</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="cart-hero py-5">
+        <div class="container">
+          <div class="section-heading text-center mx-auto mb-5">
+            <h1 class="section-tag" id="historialTag">Administración</h1>
+            <span class="display-5 mb-3" id="historialTitulo">Historial de ventas</span>
+          </div>
+
+          <section class="row g-3 mb-4" aria-label="Resumen de ventas">
+            <article class="col-12 col-sm-6 col-lg-3">
+              <div class="historial-metrica-card">
+              <span class="historial-metrica-label">Total vendido</span>
+              <strong class="historial-metrica-valor" id="metricTotalVentas">$0</strong>
+              </div>
+            </article>
+            <article class="col-12 col-sm-6 col-lg-3">
+              <div class="historial-metrica-card">
+              <span class="historial-metrica-label">Pedidos</span>
+              <strong class="historial-metrica-valor" id="metricTotalPedidos">0</strong>
+              </div>
+            </article>
+            <article class="col-12 col-sm-6 col-lg-3">
+              <div class="historial-metrica-card">
+              <span class="historial-metrica-label">Unidades vendidas</span>
+              <strong class="historial-metrica-valor" id="metricTotalUnidades">0</strong>
+              </div>
+            </article>
+            <article class="col-12 col-sm-6 col-lg-3">
+              <div class="historial-metrica-card">
+              <span class="historial-metrica-label">Clientes con compras</span>
+              <strong class="historial-metrica-valor" id="metricTotalClientes">0</strong>
+              </div>
+            </article>
+          </section>
+
+          <section class="historial-filtros-card mb-4" aria-label="Filtros del historial">
+            <div class="row g-3 align-items-end">
+              <div class="col-12 col-md-6 col-xl-3" id="filtroUsuarioGrupo">
+                <label class="historial-filtro-label" for="filtroUsuario">Usuario</label>
+                <select class="form-select historial-filtro-input" id="filtroUsuario">
+                  <option value="">Todos los usuarios</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-2">
+                <label class="historial-filtro-label" for="filtroFechaDesde">Desde</label>
+                <input type="date" class="form-control historial-filtro-input" id="filtroFechaDesde" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-2">
+                <label class="historial-filtro-label" for="filtroFechaHasta">Hasta</label>
+                <input type="date" class="form-control historial-filtro-input" id="filtroFechaHasta" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-2">
+                <label class="historial-filtro-label" for="filtroMontoMin">Monto mín.</label>
+                <input type="number" class="form-control historial-filtro-input" id="filtroMontoMin" min="0" placeholder="0" />
+              </div>
+
+              <div class="col-12 col-sm-6 col-xl-2">
+                <label class="historial-filtro-label" for="filtroMontoMax">Monto máx.</label>
+                <input type="number" class="form-control historial-filtro-input" id="filtroMontoMax" min="0" placeholder="999999" />
+              </div>
+
+              <div class="col-12 col-xl-1 d-grid">
+                <button type="button" class="btn historial-filtro-btn" id="btnLimpiarHistorial">Limpiar</button>
+              </div>
+            </div>
+
+            <p class="historial-resumen mb-0 mt-3" id="historialResumen"></p>
+          </section>
+
+          <div class="historial-table-card" id="tabla-historial">
+            <table class="table historial-table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Usuario</th>
+                  <th scope="col">Productos</th>
+                  <th scope="col">Cantidad</th>
+                  <th scope="col">Monto</th>
+                  <th scope="col">Fecha de compra</th>
+                </tr>
+              </thead>
+              <tbody id="historialPedidosBody"></tbody>
+            </table>
+          </div>
+
+          <p class="historial-vacio d-none" id="historialVacio">No se encontraron ventas con los filtros seleccionados.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="py-4">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <div class="col-md-3 mb-3">
+            <img
+              src="./img/logot.png"
+              alt="Logo Solari"
+              class="mb-2"
+              id="logofooter"
+            />
+
+            <p class="mb-0">
+              Tu rincón de lectura bajo un cielo de <span>jazmines.</span>
+            </p>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <h5>Links</h5>
+
+            <ul class="list-footer">
+              <li>
+                <a href="./index.html" class="footer-navigation-link">Inicio</a>
+              </li>
+              <li>
+                <a href="./productos-admin.html" class="footer-navigation-link">Catálogo</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-md-3">
+            <h5>Redes</h5>
+
+            <div
+              class="d-flex gap-3 justify-content-center justify-content-md-start"
+            >
+              <i class="bi bi-instagram fs-4"></i>
+              <i class="bi bi-facebook fs-4"></i>
+              <i class="bi bi-twitter-x fs-4"></i>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="footer-project-info d-flex flex-column gap-3">
+              <div>
+                <strong>Proyecto</strong>
+                <p class="mb-0">Solari E-commerce</p>
+              </div>
+              <div>
+                <strong>Integrantes</strong>
+                <p class="mb-0">Ariana Mellado | Maria Sol Arroyo</p>
+              </div>
+              <div>
+                <strong>Curso</strong>
+                <p class="mb-0">PIPW</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <p class="text-center mb-0">© 2026 Solari Project</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/login.js"></script>
+    <script src="./js/historial-pedidos.js"></script>
+  </body>
+</html>

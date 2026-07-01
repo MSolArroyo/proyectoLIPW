@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/carrito.css" />
+  </head>
+  <body data-rol-pagina="cliente" data-requiere-login="true">
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="navbar">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#inicio">
+            <img src="./img/logot.png" alt="Logo Solari" id="logonavbar" />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="productos.html">Catálogo</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="historial-pedidos.html"><i class="bi bi-clock-history"></i> Historial</a>
+              </li>
+
+             
+              <li class="nav-item" id="user">
+                <a class="nav-link" href="login.html">Cerrar sesión</a>
+              </li>
+              <li class="nav-item" id="carrito">
+                <a class="nav-link" href="carrito.html"><i class="bi bi-basket2">
+                  
+                </i>
+              </a>
+              
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="cart-hero py-5">
+        <div class="container">
+          <div class="section-heading text-center mx-auto mb-5">
+            <span class="section-tag">Carrito</span>
+            <h1 class="display-5 mb-3">Tus libros seleccionados</h1>
+            <p class="mb-0">
+              Acá apareceran los productos
+            </p>
+          </div>
+
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-8">
+              <section class="cart-panel">
+                <div id="carritoItems"></div>
+
+                <div class="empty-cart-state text-center" id="carritoVacio">
+                  <i class="bi bi-bag-heart"></i>
+                  <h3 class="h4">Todavia no hay productos en el carrito</h3>
+                  <p class="mb-0">
+                    Cuando agregues libros desde el catalogo, se van a listar aca.
+                  </p>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-lg-4">
+              <aside class="summary-card">
+                <span class="section-tag">Resumen</span>
+                <h2 class="h3 mt-2 mb-4">Detalles de la compra</h2>
+
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="carritoSubtotal">$0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Envío</span>
+                  <strong>A coordinar</strong>
+                </div>
+                <div class="summary-row total-row">
+                  <span>Total</span>
+                  <strong id="carritoTotal">$0</strong>
+                </div>
+
+                <div id="mensajeCompra" class="alert mt-3 d-none" role="alert"></div>
+                <button type="button" class="btn btn-brand w-100 mt-3" id="btnConfirmarCompra">Finalizar compra</button>
+                <a href="./index.html#catalogo" class="btn btn-outline-brand w-100 mt-3"
+                  >Seguir explorando</a
+                >
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+      <!-- FOOTER -->
+    <footer id="footer" class="py-4">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <div class="col-md-3 mb-3">
+            <img
+              src="./img/logot.png"
+              alt="Logo Solari"
+              class="mb-2"
+              id="logofooter"
+            />
+
+            <p class="mb-0">
+              Tu rincón de lectura bajo un cielo de <span>jazmines.</span>
+            </p>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <h5>Links</h5>
+
+            <ul class="list-footer">
+              <li>
+                <a href="./index.html" class="footer-navigation-link">Inicio</a>
+              </li>
+              <li>
+                <a href="./productos.html" class="footer-navigation-link">Catálogo</a>
+              </li>
+              
+            </ul>
+          </div>
+
+          <div class="col-md-3">
+            <h5>Redes</h5>
+
+            <div
+              class="d-flex gap-3 justify-content-center justify-content-md-start"
+            >
+              <i class="bi bi-instagram fs-4"></i>
+              <i class="bi bi-facebook fs-4"></i>
+              <i class="bi bi-twitter-x fs-4"></i>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="footer-project-info d-flex flex-column gap-3">
+              <div>
+                <strong>Proyecto</strong>
+                <p class="mb-0">Solari E-commerce</p>
+              </div>
+              <div>
+                <strong>Integrantes</strong>
+                <p class="mb-0">Ariana Mellado | Maria Sol Arroyo</p>
+              </div>
+              <div>
+                <strong>Curso</strong>
+                <p class="mb-0">PIPW</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <p class="text-center mb-0">© 2026 Solari Project</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/carrito.js"></script>
+    <script src="./js/login.js"></script>
+  </body>
+</html>

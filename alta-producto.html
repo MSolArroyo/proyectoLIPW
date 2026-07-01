@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/alta-producto.css" />
+  </head>
+  <body data-rol-pagina="admin">
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="navbar">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">
+            <img src="./img/logot.png" alt="Logo Solari" id="logonavbar" />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="productos-admin.html">Catálogo</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="categorias-admin.html">Categorías</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="admin-usuarios.html"><i class="bi bi-people me-1"></i>Usuarios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="historial-pedidos-admin.html"><i class="bi bi-clock-history"></i> Historial</a>
+              </li>
+              <li class="nav-item" id="user">
+                <a class="nav-link" href="login.html">Cerrar sesión</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="alta_hero py-5">
+        <div class="container">
+
+
+
+          <div class="section-heading mb-5">
+            <span class="alta_tag">Administración</span>
+            <h1 class="display-5 mb-1" id="altaTitulo">Agregar producto</h1>
+            <p class="mb-0 alta_subtitulo" id="altaSubtitulo">Completa los datos del nuevo libro para sumarlo al catálogo.</p>
+          </div>
+
+          <div class="row g-4 align-items-start">
+
+
+            <div class="col-lg-8">
+              <div class="alta_panel">
+
+
+                <div class="alta_seccion_label">
+                  <i class="bi bi-book"></i> Información del libro
+                </div>
+
+                <div class="mb-4">
+                  <label class="alta_label" for="titulo">Título</label>
+                  <input type="text" id="titulo" class="alta_input form-control" placeholder="Ej: La casa de los jazmines" />
+                  <span class="mensajeError" id="errorTitulo"></span>
+                </div>
+
+                <div class="mb-4">
+                  <label class="alta_label" for="autor">Autor</label>
+                  <input type="text" id="autor" class="alta_input form-control" placeholder="Ej: García Márquez" />
+                  <span class="mensajeError" id="errorAutor"></span>
+                </div>
+
+                <div class="mb-4">
+                  <label class="alta_label" for="categoria">Categoría</label>
+                  <select id="categoria" class="alta_select w-100">
+                    <!-- opciones cargadas dinámicamente por alta-producto.js -->
+                  </select>
+                  <span class="mensajeError" id="errorCategoria"></span>
+                </div>
+
+                <div class="mb-4">
+                  <label class="alta_label" for="descripcion">Sinopsis</label>
+                  <textarea id="descripcion" class="alta_input form-control" rows="4" placeholder="Escribe una breve descripción del producto..."></textarea>
+                  <span class="mensajeError" id="errorDescripcion"></span>
+                </div>
+
+
+                <hr class="alta_divider" />
+
+
+                <div class="alta_seccion_label">
+                  <i class="bi bi-tag"></i> Precio y stock
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-6">
+                    <label class="alta_label" for="precio">Precio</label>
+                    <div class="alta_input_prefix_wrap">
+                      <span class="alta_input_prefix">$</span>
+                      <input type="number" id="precio" class="alta_input form-control alta_input_has_prefix" placeholder="0" min="0" />
+                    </div>
+                    <span class="mensajeError" id="errorPrecio"></span>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="alta_label" for="stock">Stock disponible</label>
+                    <input type="number" id="stock" class="alta_input form-control" placeholder="0" min="0" />
+                    <span class="mensajeError" id="errorStock"></span>
+                  </div>
+                </div>
+
+                <hr class="alta_divider" />
+
+
+                <div class="alta_seccion_label">
+                  <i class="bi bi-image"></i> Portada del libro
+                </div>
+
+                <p class="alta_label mb-3">Elegí una de las portadas disponibles</p>
+                <p class="alta_subtitulo mb-3" id="portadas-placeholder">Primero seleccioná una categoría para ver las portadas disponibles.</p>
+                <div class="alta_portadas_grid" id="contenedor-portadas"></div>
+                <span class="mensajeError" id="errorPortada"></span>
+
+              </div>
+            </div>
+
+
+            <div class="col-lg-4">
+              <aside class="alta_sidebar">
+                <span class="alta_tag">Resumen</span>
+                <h2 class="h4 mt-2 mb-4">Vista previa</h2>
+
+                <div class="alta_preview_card mb-4">
+                  <div class="alta_preview_cover" id="previaCover">
+                    <i class="bi bi-book-half" id="previaIcono"></i>
+                    <img src="" alt="Portada elegida" id="previaImagen" class="d-none" />
+                  </div>
+                  <div class="alta_preview_info">
+                    <span class="alta_preview_categoria">Categoría</span>
+                    <p class="alta_preview_titulo mb-1">Título del libro</p>
+                    <p class="alta_preview_autor mb-2">Autor</p>
+                    <p class="alta_preview_precio mb-0">$0</p>
+                  </div>
+                </div>
+
+                <button type="button" class="btn alta_btn_guardar w-100 mb-2" id="btnGuardarProducto">
+                  <i class="bi bi-check-lg me-1"></i> Guardar producto
+                </button>
+                <button type="button" class="btn alta_btn_cancelar w-100 mb-2 d-none" id="btnEliminarProducto" style="border-color:#C65D4E;color:#C65D4E;">
+                  <i class="bi bi-trash me-1"></i> Eliminar producto
+                </button>
+                <a href="productos-admin.html" class="btn alta_btn_cancelar w-100">
+                  Cancelar
+                </a>
+                <div id="altaMensaje" class="alert d-none mt-3 mb-0"></div>
+              </aside>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="py-4">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <div class="col-md-3 mb-3">
+            <img src="./img/logot.png" alt="Logo Solari" class="mb-2" id="logofooter" />
+            <p class="mb-0">Tu rincón de lectura bajo un cielo de <span>jazmines.</span></p>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <h5>Links</h5>
+            <ul class="list-footer">
+              <li><a href="./index.html" class="footer-navigation-link">Inicio</a></li>
+              <li><a href="./productos.html" class="footer-navigation-link">Catálogo</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-3">
+            <h5>Redes</h5>
+            <div class="d-flex gap-3 justify-content-center justify-content-md-start">
+              <i class="bi bi-instagram fs-4"></i>
+              <i class="bi bi-facebook fs-4"></i>
+              <i class="bi bi-twitter-x fs-4"></i>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="footer-project-info d-flex flex-column gap-3">
+              <div>
+                <strong>Proyecto</strong>
+                <p class="mb-0">Solari E-commerce</p>
+              </div>
+              <div>
+                <strong>Integrantes</strong>
+                <p class="mb-0">Ariana Mellado | Maria Sol Arroyo</p>
+              </div>
+              <div>
+                <strong>Curso</strong>
+                <p class="mb-0">PIPW</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+        <p class="text-center mb-0">© 2026 Solari Project</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/login.js"></script>
+    <script src="https://unpkg.com/validator@latest/validator.min.js"></script>
+    <script src="./js/alta-producto.js"></script>
+  </body>
+</html>

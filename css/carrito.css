@@ -1,0 +1,213 @@
+.section-heading {
+    max-width: 680px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.section-tag,
+.catalog-label {
+    color: var(--quintuplebg);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cart-hero {
+    background: linear-gradient(180deg, rgba(232, 199, 179, 0.32) 0%, rgba(247, 242, 239, 0) 100%);
+}
+
+.cart-panel,
+.summary-card {
+    background: var(--white);
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 30px rgba(47, 42, 42, 0.08);
+}
+
+.cart-panel {
+    padding: 2rem;
+}
+
+.cart-book-cover {
+    background: rgba(232, 199, 179, 0.4);
+    border-radius: 1rem;
+    color: var(--quintuplebg);
+    width: 150px;
+    height: 180px;
+}
+
+.cart-book-cover img {
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-meta {
+    color: rgba(47, 42, 42, 0.65);
+}
+
+.cart-price {
+    color: var(--quintuplebg);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.cart-qty {
+    align-items: center;
+    background: rgba(232, 199, 179, 0.3);
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 0.9rem;
+    padding: 0.45rem 0.55rem;
+}
+
+.cart-qty-btn {
+    background: var(--white);
+    border-radius: 999px;
+    color: var(--quintuplebg);
+    font-weight: 700;
+    height: 36px;
+    padding: 0;
+    width: 36px;
+}
+
+.cart-qty-btn:hover,
+.cart-qty-btn:focus {
+    background: var(--quintuplebg);
+    color: var(--white);
+}
+
+.cart-divider {
+    margin: 2rem 0;
+}
+
+.empty-cart-state {
+    color: rgba(47, 42, 42, 0.78);
+    padding: 1rem 0 0;
+}
+
+.empty-cart-state i {
+    color: var(--cuadruplebg);
+    display: inline-block;
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+.summary-card {
+    padding: 2rem;
+    position: sticky;
+    top: 108px;
+}
+
+.summary-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+}
+
+.summary-row + .summary-row {
+    border-top: 1px solid rgba(47, 42, 42, 0.08);
+}
+
+.total-row {
+    color: var(--quintuplebg);
+    font-size: 1.05rem;
+}
+
+.link-brand {
+    color: var(--quintuplebg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-brand:hover {
+    color: var(--cuadruplebg);
+}
+
+.btn-brand {
+    background: var(--quintuplebg);
+    border: 2px solid var(--quintuplebg);
+    border-radius: 55px;
+    color: var(--white);
+    padding: 0.8rem 1.4rem;
+    text-decoration: none;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background: transparent;
+    color: var(--quintuplebg);
+}
+
+.btn-outline-brand {
+    background: transparent;
+    border: 2px solid var(--quintuplebg);
+    border-radius: 999px;
+    color: var(--quintuplebg);
+    padding: 0.8rem 1.4rem;
+    text-decoration: none;
+}
+
+.btn-outline-brand:hover,
+.btn-outline-brand:focus {
+    background: var(--quintuplebg);
+    color: var(--white);
+}
+
+#mensajeCompra {
+    border-radius: 1rem;
+    margin-bottom: 0;
+}
+
+.carrito-modal-contenido {
+    background: var(--primarybg);
+    border: 1px solid rgba(198, 93, 78, 0.2);
+    border-radius: 1.25rem;
+    box-shadow: 0 12px 30px rgba(47, 42, 42, 0.08);
+}
+
+.carrito-modal-contenido .modal-header {
+    border-bottom: 1px solid rgba(47, 42, 42, 0.08);
+}
+
+.carrito-modal-contenido .modal-footer {
+    border-top: 1px solid rgba(47, 42, 42, 0.08);
+}
+
+.carrito-modal-icono {
+    color: var(--quintuplebg);
+    margin-right: 0.4rem;
+}
+
+.carrito-modal-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.carrito-modal-texto {
+    color: var(--secondarybg);
+    font-size: 1rem;
+}
+
+#btnConfirmarCompra:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@media (max-width: 576px) {
+    .cart-panel,
+    .summary-card {
+        padding: 1.4rem;
+    }
+
+    .cart-book-cover {
+        width: auto;
+        height: auto;
+    }
+}

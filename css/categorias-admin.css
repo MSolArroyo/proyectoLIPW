@@ -1,0 +1,244 @@
+
+.categorias_hero {
+  background: linear-gradient(180deg, #E8C7B352 0%, #F7F2EF00 100%);
+}
+ 
+
+.section-heading h1 {
+  font-family: 'Cormorant Garamond', serif;
+}
+ 
+.categorias_tag {
+  color: #9B005D;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+ 
+.categorias_subtitulo {
+  color: #7a7676;
+  font-size: 14px;
+}
+ 
+
+.categorias_panel {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px #2F2A2A14;
+  padding: 32px;
+}
+ 
+
+.categorias_seccion_label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #C65D4E;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+ 
+
+.categorias_label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2F2A2A;
+  margin-bottom: 7px;
+}
+ 
+.categorias_hint {
+  font-weight: 400;
+  color: #b5a9a3;
+  font-size: 12px;
+}
+ 
+
+.categorias_input {
+  background-color: #ffffff;
+  border: 2px solid #E8C7B3;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: #2F2A2A;
+  padding: 10px 14px;
+  transition: border-color 0.15s;
+}
+ 
+.categorias_input:focus {
+  border-color: #9B005D;
+  box-shadow: 0 0 0 3px #9B005D14;
+  outline: none;
+}
+ 
+.categorias_input::placeholder {
+  color: #b5a9a3;
+}
+ 
+.categorias_input_error {
+  border-color: #C65D4E !important;
+  box-shadow: 0 0 0 3px #C65D4E14;
+}
+ 
+.categorias_input_exito {
+  border-color: #6FA287 !important;
+}
+ 
+
+.categorias_error {
+  display: block;
+  color: #C65D4E;
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 14px;
+}
+ 
+
+.categorias_btn_guardar {
+  background: #9B005D;
+  border: 2px solid #9B005D;
+  border-radius: 55px;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 22px;
+  transition: background 0.15s, color 0.15s;
+}
+ 
+.categorias_btn_guardar:hover,
+.categorias_btn_guardar:focus {
+  background: transparent;
+  color: #9B005D;
+}
+ 
+
+.categorias_lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+.categorias_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #F7F2EF;
+  border: 1px solid #EDE6DF;
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: border-color 0.15s;
+}
+ 
+.categorias_item:hover {
+  border-color: #E8C7B3;
+}
+ 
+.categorias_item_info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+ 
+.categorias_item_nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2F2A2A;
+}
+ 
+.categorias_item_id {
+  font-size: 11px;
+  color: #b5a9a3;
+  font-family: 'Courier New', monospace;
+}
+ 
+
+.categorias_btn_eliminar {
+  background: transparent;
+  border: 2px solid #EDE6DF;
+  border-radius: 999px;
+  color: #C65D4E;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  cursor: pointer;
+}
+ 
+.categorias_btn_eliminar:hover {
+  background: #C65D4E;
+  border-color: #C65D4E;
+  color: #ffffff;
+}
+ 
+
+.categorias_vacia {
+  color: #b5a9a3;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 0 8px;
+}
+ 
+
+.admin_stock_control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+ 
+.admin_stock_label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a7676;
+}
+ 
+.admin_stock_btn {
+  background: #F7F2EF;
+  border: 1px solid #E8C7B3;
+  border-radius: 999px;
+  color: #9B005D;
+  font-weight: 700;
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.12s, color 0.12s;
+}
+ 
+.admin_stock_btn:hover {
+  background: #9B005D;
+  color: #ffffff;
+  border-color: #9B005D;
+}
+ 
+.admin_stock_valor {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2F2A2A;
+  min-width: 22px;
+  text-align: center;
+}
+ 
+
+@media (max-width: 576px) {
+  .categorias_panel {
+    padding: 22px;
+  }
+}

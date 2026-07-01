@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="navbar">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#inicio">
+            <img src="./img/logot.png" alt="Logo Solari" id="logonavbar" />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Inicio</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="productos.html">Catálogo</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="historial-pedidos.html"><i class="bi bi-clock-history"></i> Historial</a>
+              </li>
+
+            
+              <li class="nav-item" id="user">
+                <a class="nav-link" href="login.html">Cerrar sesión</a>
+              </li>
+              <li class="nav-item" id="carrito">
+                <a class="nav-link" href="carrito.html"><i class="bi bi-basket2"></i></a>
+              </li>
+            </ul>
+            <button
+              type="button"
+              class="btn nav-inicializar-button ms-lg-3 mt-3 mt-lg-0"
+              id="btnInicializarDatos"
+              aria-label="Inicializar datos"
+              title="Inicializar datos"
+            >
+              <i class="bi bi-database-check" aria-hidden="true"></i>
+            </button>
+            <span class="visually-hidden" id="mensajeInicializacion" role="status"></span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="inicio" class="hero-section py-5">
+        <div class="container">
+          <div class="row align-items-center g-4 py-5">
+            <div class="col-lg-6 d-flex flex-column gap-3">
+              <h1 class="display-2 mb-0" id="h1-index">Solari</h1>
+              <p class="mb-0" id="subtitle-index">
+                Tu rincón de lectura bajo un cielo de <span>jazmines.</span>
+              </p>
+              <p class="hero-description mb-0">
+                Descubre novelas, poesía y ensayos elegidos para leer sin prisa
+                y regalar con intención.
+              </p>
+
+              <div class="d-flex flex-column flex-sm-row gap-3" id="btns-index">
+                <a href="#categorias" class="btn explorar-button">Explorar categorias</a>
+                <a href="#footer" class="btn secondary-outline-explorar-button"
+                  >Contáctanos</a
+                >
+              </div>
+
+            </div>
+
+            <div class="col-lg-5">
+              <div class="hero-image-card text-center">
+                <img
+                  src="./img/Imagen_index.png"
+                  alt="Portada Solari"
+                  class="img-fluid"
+                  id="imagen-hero"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+        <!-- Categorías -->
+      <section class="py-5 category-section" aria-labelledby="category-title" id="categorias">
+        <div class="container">
+          <div class="category-heading">
+            <span class="category-divider" aria-hidden="true"></span>
+            <i class="bi bi-stars category-heading-icon" aria-hidden="true"></i>
+            <h2 class="mb-0" id="category-title">Explora por categorías</h2>
+            <i class="bi bi-stars category-heading-icon" aria-hidden="true"></i>
+            <span class="category-divider" aria-hidden="true"></span>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=romance">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/cromanceydrama.png"
+                    alt="Portada de la categoría Romance y drama"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Romance y drama</span>
+              </a>
+            </div>
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=fantasia">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/categoría_fantasía.png"
+                    alt="Portada de la categoría Fantasía"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Fantasía</span>
+              </a>
+            </div>
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=accion">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/caccionyaventura.png"
+                    alt="Portada de la categoría Acción y aventura"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Acción y aventura</span>
+              </a>
+            </div>
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=misterio">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/cmisterioysuspenso.png"
+                    alt="Portada de la categoría Misterio y suspenso"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Misterio y suspenso</span>
+              </a>
+            </div>
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=comedia">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/ccomediayvidacotidiana.png"
+                    alt="Portada de la categoría Comedia y vida cotidiana"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Comedia y vida cotidiana</span>
+              </a>
+            </div>
+            <div class="col">
+              <a class="category-navigation-card h-100" href="./productos.html?categoria=deportes">
+                <div class="category-navigation-image-frame">
+                  <img
+                    src="./img/categorias/cdeporte.png"
+                    alt="Portada de la categoría Deporte"
+                    class="category-navigation-image"
+                  />
+                </div>
+                <span class="category-navigation-label">Deportes</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+
+    </main>
+
+
+
+      <!-- FOOTER -->
+    <footer id="footer" class="py-4">
+      <div class="container">
+        <div class="row text-center text-md-start">
+          <div class="col-md-3 mb-3">
+            <img
+              src="./img/logot.png"
+              alt="Logo Solari"
+              class="mb-2"
+              id="logofooter"
+            />
+
+            <p class="mb-0">
+              Tu rincón de lectura bajo un cielo de <span>jazmines.</span>
+            </p>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <h5>Links</h5>
+
+            <ul class="list-footer">
+              <li>
+                <a href="#inicio" class="footer-navigation-link">Inicio</a>
+              </li>
+              <li>
+                <a href="./productos.html" class="footer-navigation-link">Catálogo</a>
+              </li>
+             
+            </ul>
+          </div>
+
+          <div class="col-md-3">
+            <h5>Redes</h5>
+
+            <div
+              class="d-flex gap-3 justify-content-center justify-content-md-start"
+            >
+              <i class="bi bi-instagram fs-4"></i>
+              <i class="bi bi-facebook fs-4"></i>
+              <i class="bi bi-twitter-x fs-4"></i>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="footer-project-info d-flex flex-column gap-3">
+              <div>
+                <strong>Proyecto</strong>
+                <p class="mb-0">Solari E-commerce</p>
+              </div>
+              <div>
+                <strong>Integrantes</strong>
+                <p class="mb-0">Ariana Mellado | Maria Sol Arroyo</p>
+              </div>
+              <div>
+                <strong>Curso</strong>
+                <p class="mb-0">PIPW</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <p class="text-center mb-0">© 2026 Solari Project</p>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/carrito.js"></script>
+    <script src="./js/login.js"></script>
+    <script src="./js/inicializador.js"></script>
+  </body>
+</html>
